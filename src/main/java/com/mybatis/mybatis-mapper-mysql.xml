@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+	
+<mapper namespace="MemberVO">
+
+	<resultMap id="result" type="MemberVO">
+		<result property="id" column="id" />
+		<result property="password" column="password" />
+		<result property="name" column="name" />
+		<result property="register_number1" column="register_number1" />
+		<result property="register_number2" column="register_number2" />
+		<result property="mileage" column="mileage" />
+	</resultMap>
+	
+	<select id="selectAllMember" resultMap="result">
+		SELECT id,
+				name,
+				password,
+				register_number1,
+				register_number2,
+				mileage
+		FROM member
+	</select>
+	
+	<select id="selectMemberById" parameterType="String" resultMap="result">
+		SELECT * FROM member WHERE id = #{id}
+	</select>
+	
+	<select id="selectMemberByRegisterNumber" parameterType="hashmap" resultMap="result">
+		SELECT * FROM member
+		WHERE register_number1 = #{register_number1}
+		AND register_number2 = #{register_number2}		
+	</select>
+	
+	<insert id="insert" parameterType="MemberVO" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO member (id, name, password, register_number1, register_number2)
+        VALUES
+        (#{id}, #{name}, #{password}, #{register_number1}, #{register_number2});
+    </insert>
+    
+	<update id="update" parameterType="MemberVO">
+		UPDATE member SET password = #{password}, name = #{name},
+			register_number1 = #{register_number1}, register_number2 = #{register_number2},
+			mileage = #{mileage}
+		WHERE id = #{id}
+	</update>
+		
+	<delete id="delete" parameterType="String">
+        DELETE from member WHERE id = #{id}
+    </delete>
+    
+</mapper>
